@@ -1,0 +1,21 @@
+# setup_wizard.py copies this to config.yaml (gitignored) and fills in your values.
+audio:
+  device_index: null        # null = system default input
+  device_name: null         # used to find the mic again if its index changes
+model:
+  path: models/recall_that.onnx   # relative to this file
+detection:
+  threshold: 0.85           # calibrate with: python -m src.main --test-mic
+  consecutive_hits: 2       # windows in a row (200 ms apart) needed to fire
+  min_rms: 0.003            # quieter windows are skipped entirely (0 disables)
+verify:
+  enabled: true             # offline speech-to-text double check
+  model: vosk-model-small-en-us-0.15
+clips:
+  folder: ""                # move clips to <folder>/<game>/ (Windows); "" leaves them in place
+  games: {}                 # rename by exe name, e.g. VALORANT-Win64-Shipping: Valorant
+obs:
+  host: localhost
+  port: 4455
+  password: ""              # env OBS_WEBSOCKET_PASSWORD overrides this
+  cooldown_seconds: 4.0

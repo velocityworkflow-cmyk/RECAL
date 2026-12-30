@@ -1,0 +1,26 @@
+# Personal settings (holds the OBS password)
+config.yaml
+
+# Voice recordings and trained models
+data/
+models/*
+!models/.gitkeep
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Downloaded speech models
+vosk-model-*/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

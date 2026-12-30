@@ -1,0 +1,6 @@
+# Training only. Includes the runtime deps because training shares src/features.py.
+-r requirements.txt
+torch
+torchaudio
+scikit-learn
+onnx

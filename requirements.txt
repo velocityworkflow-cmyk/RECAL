@@ -1,0 +1,10 @@
+# Runtime only. No PyTorch here, ever.
+numpy
+scipy
+onnxruntime
+sounddevice
+obsws-python
+pyyaml
+vosk
+pystray
+pillow
