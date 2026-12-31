@@ -1,6 +1,7 @@
 """Interactive setup: pick a mic, test OBS, write config.yaml."""
 from getpass import getpass
 from pathlib import Path
+import sys
 
 import numpy as np
 import yaml
@@ -8,7 +9,11 @@ import yaml
 from src.audio_stream import list_input_devices, record
 from src.obs_client import ObsClient
 
-ROOT = Path(__file__).resolve().parent
+ROOT = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent
+)
 
 
 def ask(prompt, default):
@@ -70,7 +75,10 @@ def configure_obs(current):
 
 def main():
     target = ROOT / "config.yaml"
-    source = target if target.exists() else ROOT / "config.example.yaml"
+    example = ROOT / "config.example.yaml"
+    if not example.exists():
+        example = Path(getattr(sys, "_MEIPASS", ROOT)) / "config.example.yaml"
+    source = target if target.exists() else example
     cfg = yaml.safe_load(source.read_text(encoding="utf-8"))
     index, name = pick_microphone()
     cfg["audio"].update(device_index=index, device_name=name)

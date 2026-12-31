@@ -92,6 +92,9 @@ def listen(cfg, detector, obs_client, verifier, test_mic: bool, state):
 
 
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "--overlay":
+        overlay._window(" ".join(sys.argv[2:]) or "Recalled")
+        return
     if sys.stdout is None:      # started with pythonw: no console, so log to a file
         sys.stdout = sys.stderr = open("recal.log", "a", encoding="utf-8", buffering=1)
     parser = argparse.ArgumentParser(description="RECAL voice-triggered replay clipper")

@@ -1,11 +1,13 @@
 """Tray icon. Green = ready, orange = OBS not ready, grey = paused."""
+import sys
 import threading
 import time
 from pathlib import Path
 
 import obsws_python as obs
 
-LOGO = Path(__file__).resolve().parent.parent / "assets" / "recal.png"
+_BASE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+LOGO = _BASE / "assets" / "recal.png"
 
 COLORS = {"ready": "#2ecc71", "obs": "#f39c12", "paused": "#7f8c8d"}
 TITLES = {"ready": "RECAL: listening", "obs": "RECAL: OBS or Replay Buffer not ready",
