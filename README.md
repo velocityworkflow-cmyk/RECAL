@@ -39,7 +39,7 @@ No trained model is included: you record your voice and train one.
 ### 1. Install
 
 ```bash
-git clone <repository-url> recal
+git clone https://github.com/velocityworkflow-cmyk/RECAL.git
 cd recal
 python -m venv .venv
 .venv\Scripts\activate                # Linux: source .venv/bin/activate
