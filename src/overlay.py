@@ -9,7 +9,8 @@ DURATION_MS = 2000  # time on screen between the slides
 IN_MS, OUT_MS = 600, 350
 MARGIN, ALPHA = 12, 0.96
 RED = "#e50909"
-FONT_FILE = Path(__file__).resolve().parents[1] / "assets" / "Montserrat-Bold.ttf"
+_BASE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1]))
+FONT_FILE = _BASE / "assets" / "Montserrat-Bold.ttf"
 
 
 def ease_in_spring(t: float) -> float:
@@ -40,9 +41,14 @@ def animate(root, ms, frame, done):
 def show(text: str = "Recalled"):
     """Fire and forget. A popup failure must never stop the listener."""
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    if getattr(sys, "frozen", False):
+        cmd = [sys.executable, "--overlay", text]
+        cwd = Path(sys.executable).resolve().parent
+    else:
+        cmd = [sys.executable, "-m", "src.overlay", text]
+        cwd = Path(__file__).resolve().parents[1]
     try:
-        subprocess.Popen([sys.executable, "-m", "src.overlay", text],
-                         cwd=Path(__file__).resolve().parents[1], creationflags=flags)
+        subprocess.Popen(cmd, cwd=cwd, creationflags=flags)
     except OSError as e:
         print(f"Overlay failed: {e}")
 
